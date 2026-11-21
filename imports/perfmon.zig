@@ -378,6 +378,14 @@ pub fn benchmark(comptime stat_table: []const Statistic) type {
                             done += 1;
                         }
                         log.debug("Total = {}", .{results_summary.total});
+                        if (results_summary.min != results_summary.max) {
+                            const stat_select: u5 = stat.infer().raw();
+                            const stat_mask: u16 = stat.raw();
+                            log.err(
+                                "Done = {}/{}, Invalid = {}/{}, select: {}, mask: 0x{x:04}, min={}, max={}, avg={}",
+                                .{ done, repeat, invalid, retry, stat_select, stat_mask, results_summary.min, results_summary.max, (results_summary.total / repeat) },
+                            );
+                        }
 
                         result.* = results_summary;
                     }
