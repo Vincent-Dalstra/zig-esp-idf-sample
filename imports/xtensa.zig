@@ -32,3 +32,98 @@ pub const eri = struct {
             : .{});
     }
 };
+
+// Rewritten from: esp-idf-v6.1/components/xtensa/include/xtensa/xtruntime.h:91:10
+// partial rewrite - only what's been needed so far
+pub const xtruntime = struct {
+    pub inline fn XTOS_SET_INTLEVEL(intlevel: u4) u32 {
+        return switch (intlevel) {
+            0 => asm volatile (
+                \\rsil %[ret], 0
+                : [ret] "=r" (-> u32),
+                :
+                : .{ .memory = true }),
+            1 => asm volatile ("rsil %[ret], 1"
+                : [ret] "=r" (-> u32),
+                :
+                : .{ .memory = true }),
+            2 => asm volatile ("rsil %[ret], 2"
+                : [ret] "=r" (-> u32),
+                :
+                : .{ .memory = true }),
+            3 => asm volatile ("rsil %[ret], 3"
+                : [ret] "=r" (-> u32),
+                :
+                : .{ .memory = true }),
+            4 => asm volatile ("rsil %[ret], 4"
+                : [ret] "=r" (-> u32),
+                :
+                : .{ .memory = true }),
+            5 => asm volatile ("rsil %[ret], 5"
+                : [ret] "=r" (-> u32),
+                :
+                : .{ .memory = true }),
+            6 => asm volatile ("rsil %[ret], 6"
+                : [ret] "=r" (-> u32),
+                :
+                : .{ .memory = true }),
+            7 => asm volatile ("rsil %[ret], 7"
+                : [ret] "=r" (-> u32),
+                :
+                : .{ .memory = true }),
+            8 => asm volatile ("rsil %[ret], 8"
+                : [ret] "=r" (-> u32),
+                :
+                : .{ .memory = true }),
+            9 => asm volatile ("rsil %[ret], 9"
+                : [ret] "=r" (-> u32),
+                :
+                : .{ .memory = true }),
+            10 => asm volatile ("rsil %[ret], 10"
+                : [ret] "=r" (-> u32),
+                :
+                : .{ .memory = true }),
+            11 => asm volatile ("rsil %[ret], 11"
+                : [ret] "=r" (-> u32),
+                :
+                : .{ .memory = true }),
+            12 => asm volatile ("rsil %[ret], 12"
+                : [ret] "=r" (-> u32),
+                :
+                : .{ .memory = true }),
+            13 => asm volatile ("rsil %[ret], 13"
+                : [ret] "=r" (-> u32),
+                :
+                : .{ .memory = true }),
+            14 => asm volatile ("rsil %[ret], 14"
+                : [ret] "=r" (-> u32),
+                :
+                : .{ .memory = true }),
+            15 => asm volatile ("rsil %[ret], 15"
+                : [ret] "=r" (-> u32),
+                :
+                : .{ .memory = true }),
+        };
+    }
+
+    pub inline fn XTOS_RESTORE_INTLEVEL(restoreval: u32) void {
+        asm volatile (
+            \\wsr.ps %[val]
+            \\rsync
+            :
+            : [val] "r" (restoreval),
+            : .{ .memory = true });
+    }
+};
+
+// Rewritten from: esp-idf-v6.1/components/xtensa/include/xt_instr_macros.h
+// partial rewrite - only what's been needed so far
+pub const xt_instr_macros = struct {
+    pub inline fn RSR(addr: u32) u32 {
+        return asm volatile (
+            \\RSR %[ret], %[addr]
+            : [ret] "=r" (-> u32),
+            : [addr] "i" (addr),
+            : .{});
+    }
+};
