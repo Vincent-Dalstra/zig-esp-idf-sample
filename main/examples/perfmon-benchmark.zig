@@ -147,7 +147,7 @@ fn run_optimised_functions(stats_out: *std.Io.Writer) linksection(IRAM_ATTR) !vo
     {
         const name = "do_nothing";
         log.info("do nothing", .{});
-        const results, const return_value = try benchmark.FnPure(total.do_nothing).runAverage(REPEAT, .{&numbers});
+        const results, const return_value = try benchmark.FnPure(total.do_nothing).run(REPEAT, .{&numbers});
         log.info("return_value = {}", .{return_value});
         // try stats_out.print("{f}", .{results});
         try results.print_table_row(stats_out, name);
@@ -207,8 +207,7 @@ fn run_optimised_functions(stats_out: *std.Io.Writer) linksection(IRAM_ATTR) !vo
             const name = "zig loop @Vector";
 
             log.info("zig loop, @Vector", .{});
-            // This function sometimes gives inconsistent results. runAverage() collects min/max/total
-            const results, const return_value = try benchmark.FnPure(total.zig_loop_vec).runAverage(REPEAT, .{&numbers});
+            const results, const return_value = try benchmark.FnPure(total.zig_loop_vec).run(REPEAT, .{&numbers});
             log.info("return_value = {}", .{return_value});
             try results.print_table_row(stats_out, name);
             if (return_value != EXPECTED) @panic("");
@@ -235,8 +234,7 @@ fn run_optimised_functions(stats_out: *std.Io.Writer) linksection(IRAM_ATTR) !vo
         {
             const name = "use more vector registers";
             log.info("Use more vector registers", .{});
-            // This function sometimes gives inconsistent results. runAverage() collects min/max/total
-            const results, const return_value = try benchmark.FnPure(total.vectorised_2).runAverage(REPEAT, .{&numbers});
+            const results, const return_value = try benchmark.FnPure(total.vectorised_2).run(REPEAT, .{&numbers});
             log.info("return_value = {}", .{return_value});
             try results.print_table_row(stats_out, name);
             if (return_value != EXPECTED) @panic("");
