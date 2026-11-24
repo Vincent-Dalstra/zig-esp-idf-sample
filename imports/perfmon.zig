@@ -481,8 +481,8 @@ pub const counter = struct {
     pub inline fn stop() struct { u32, u32 } {
         access.xtensa_perfmon_stop();
 
-        const p0 = sys.xtensa_perfmon_value(0);
-        const p1 = sys.xtensa_perfmon_value(1);
+        const p0 = access.xtensa_perfmon_value(0);
+        const p1 = access.xtensa_perfmon_value(1);
 
         return .{ p0, p1 };
     }
