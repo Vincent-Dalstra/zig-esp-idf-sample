@@ -303,7 +303,7 @@ pub fn benchmark(comptime stat_table: []const Statistic) type {
                             }
                             done += 1;
                         }
-                        log.debug("Result = {}", .{current_result});
+                        log.debug("Result = {}", .{current_result.?});
                         if (invalid > 0) {
                             log.warn(
                                 "Done = {}/{}, Invalid = {}/{}",
