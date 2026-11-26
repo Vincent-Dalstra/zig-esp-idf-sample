@@ -432,14 +432,12 @@ pub fn benchmark(comptime stat_table: []const Statistic) type {
                         args: Args,
                         tracelevel: access.TraceLevel,
                     ) linksection(IRAM_ATTR) struct { ReturnValue, u32, u32 } {
-                        portSET_INTERRUPT_MASK();
-                        // TODO: disable interrupts
+                        portSET_INTERRUPT_MASK(); // disable interrupts
                         counter.start(stat_0, stat_1, tracelevel);
                         // Do not inline the call, because that could change the instruction alignment
                         const result = @call(.never_inline, workFn, args);
                         const p0, const p1 = counter.stop();
-                        // TODO: enable interrupts
-                        portCLEAR_INTERRUPT_MASK(0);
+                        portCLEAR_INTERRUPT_MASK(0); // re-enable interrupts
                         return .{ result, p0, p1 };
                     }
                 };
@@ -449,7 +447,7 @@ pub fn benchmark(comptime stat_table: []const Statistic) type {
 }
 
 // Rewritten from: esp-idf-v6.1/components/freertos/FreeRTOS-Kernel-SMP/portable/xtensa/include/freertos/portmacro.h
-fn portSET_INTERRUPT_MASK() void {
+inline fn portSET_INTERRUPT_MASK() void {
     var prev_level: u32 = xtensa.xtruntime.XTOS_SET_INTLEVEL(sys.XCHAL_EXCM_LEVEL);
     sys.portbenchmarkINTERRUPT_DISABLE();
     prev_level = ((prev_level >> sys.XCHAL_PS_INTLEVEL_SHIFT) & sys.XCHAL_PS_INTLEVEL_MASK);
@@ -457,7 +455,7 @@ fn portSET_INTERRUPT_MASK() void {
 }
 
 // Rewritten from: esp-idf-v6.1/components/freertos/FreeRTOS-Kernel-SMP/portable/xtensa/include/freertos/portmacro.h
-fn portCLEAR_INTERRUPT_MASK(x: u32) void {
+inline fn portCLEAR_INTERRUPT_MASK(x: u32) void {
     var ps_reg: u32 = xtensa.xt_instr_macros.RSR(sys.XT_REG_PS);
     ps_reg = (ps_reg & ~@as(u32, @intCast(sys.XCHAL_PS_INTLEVEL_MASK)));
     ps_reg |= ((x << sys.XCHAL_PS_INTLEVEL_SHIFT) & sys.XCHAL_PS_INTLEVEL_MASK);
