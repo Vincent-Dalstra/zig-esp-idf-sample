@@ -184,55 +184,55 @@ fn run_optimised_functions(stats_out: *std.Io.Writer) linksection(IRAM_ATTR) !vo
 
     {
         const name = "do_nothing";
-        log.debug("do nothing", .{});
+        log.info("do nothing", .{});
         const results, const return_value = try benchmark.FnPure(total.do_nothing).run(REPEAT, .{&numbers});
-        log.debug("return_value = {}", .{return_value});
+        log.info("return_value = {}", .{return_value});
         // try stats_out.print("{f}", .{results});
         try results.print_table_row(stats_out, name);
     }
     idf.rtos.Task.yield();
     {
         const name = "zig_loop";
-        log.debug("zig loop", .{});
+        log.info("zig loop", .{});
         const results, const return_value = try benchmark.FnPure(total.zig_loop).run(REPEAT, .{&numbers});
         if (return_value != EXPECTED) @panic("");
-        log.debug("return_value = {}", .{return_value});
+        log.info("return_value = {}", .{return_value});
         try results.print_table_row(stats_out, name);
     }
     idf.rtos.Task.yield();
     {
         const name = "asm_loop";
-        log.debug("asm loop (should be similar to zig loop)", .{});
+        log.info("asm loop (should be similar to zig loop)", .{});
         const results, const return_value = try benchmark.FnPure(total.basic_loop_0).run(REPEAT, .{&numbers});
         if (return_value != EXPECTED) @panic("");
-        log.debug("return_value = {}", .{return_value});
+        log.info("return_value = {}", .{return_value});
         try results.print_table_row(stats_out, name);
     }
     idf.rtos.Task.yield();
     {
         const name = "asm_loop no hazard";
-        log.debug("asm loop, without the data hazard", .{});
+        log.info("asm loop, without the data hazard", .{});
         const results, const return_value = try benchmark.FnPure(total.basic_loop_1).run(REPEAT, .{&numbers});
         if (return_value != EXPECTED) @panic("");
-        log.debug("return_value = {}", .{return_value});
+        log.info("return_value = {}", .{return_value});
         try results.print_table_row(stats_out, name);
     }
     idf.rtos.Task.yield();
     {
         const name = "zero-overhead loop";
-        log.debug("zero-overhead loop", .{});
+        log.info("zero-overhead loop", .{});
         const results, const return_value = try benchmark.FnPure(total.zero_overhead_loop_0).run(REPEAT, .{&numbers});
         if (return_value != EXPECTED) @panic("");
-        log.debug("return_value = {}", .{return_value});
+        log.info("return_value = {}", .{return_value});
         try results.print_table_row(stats_out, name);
     }
     idf.rtos.Task.yield();
     {
         const name = "mis-aligned zero-overhead loop";
-        log.debug("mis-aligned instruction at zero-overhead loop start", .{});
+        log.info("mis-aligned instruction at zero-overhead loop start", .{});
         const results, const return_value = try benchmark.FnPure(total.zero_overhead_loop_1).run(REPEAT, .{&numbers});
         if (return_value != EXPECTED) @panic("");
-        log.debug("return_value = {}", .{return_value});
+        log.info("return_value = {}", .{return_value});
         try results.print_table_row(stats_out, name);
     }
 
@@ -244,44 +244,44 @@ fn run_optimised_functions(stats_out: *std.Io.Writer) linksection(IRAM_ATTR) !vo
         {
             const name = "zig loop @Vector";
 
-            log.debug("zig loop, @Vector", .{});
+            log.info("zig loop, @Vector", .{});
             const results, const return_value = try benchmark.FnPure(total.zig_loop_vec).run(REPEAT, .{&numbers});
-            log.debug("return_value = {}", .{return_value});
+            log.info("return_value = {}", .{return_value});
             try results.print_table_row(stats_out, name);
             if (return_value != EXPECTED) @panic("");
         }
         idf.rtos.Task.yield();
         {
             const name = "asm vectorised zero-overhead loop";
-            log.debug("vectorised zero-overhead loop", .{});
+            log.info("vectorised zero-overhead loop", .{});
             const results, const return_value = try benchmark.FnPure(total.vectorised_0).run(REPEAT, .{&numbers});
-            log.debug("return_value = {}", .{return_value});
+            log.info("return_value = {}", .{return_value});
             try results.print_table_row(stats_out, name);
             if (return_value != EXPECTED) @panic("");
         }
         idf.rtos.Task.yield();
         {
             const name = "better vector code";
-            log.debug("improved vector code", .{});
+            log.info("improved vector code", .{});
             const results, const return_value = try benchmark.FnPure(total.vectorised_1).run(REPEAT, .{&numbers});
-            log.debug("return_value = {}", .{return_value});
+            log.info("return_value = {}", .{return_value});
             try results.print_table_row(stats_out, name);
             if (return_value != EXPECTED) @panic("");
         }
         idf.rtos.Task.yield();
         {
             const name = "use more vector registers";
-            log.debug("Use more vector registers", .{});
+            log.info("Use more vector registers", .{});
             const results, const return_value = try benchmark.FnPure(total.vectorised_2).run(REPEAT, .{&numbers});
-            log.debug("return_value = {}", .{return_value});
+            log.info("return_value = {}", .{return_value});
             try results.print_table_row(stats_out, name);
             if (return_value != EXPECTED) @panic("");
         }
         {
             const name = "asm vector align loop start";
-            log.debug("Align zero-copy loop to prevent wasted cycle", .{});
+            log.info("Align zero-copy loop to prevent wasted cycle", .{});
             const results, const return_value = try benchmark.FnPure(total.vectorised_3).run(REPEAT, .{&numbers});
-            log.debug("return_value = {}", .{return_value});
+            log.info("return_value = {}", .{return_value});
             try results.print_table_row(stats_out, name);
             if (return_value != EXPECTED) @panic("");
         }
