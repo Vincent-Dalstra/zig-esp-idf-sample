@@ -45,10 +45,20 @@ export fn app_main() callconv(.c) void {
     var console = serialConsole.writer(&write_buffer);
     const console_writer = &console;
 
+    //
+    basic_counters(console_writer) catch |err| {
+        @panic(@errorName(err));
+    };
+    // Results will be different, due to IROM cache
+    basic_counters(console_writer) catch |err| {
+        @panic(@errorName(err));
+    };
+
     basic_benchmark(console_writer) catch |err| {
         @panic(@errorName(err));
     };
 
+    // Give a little bit of time to read the results
     idf.rtos.Task.delayMs(2000);
 
     run_optimised_functions(console_writer) catch |err| {
@@ -70,6 +80,34 @@ pub const std_options: std.Options = .{
     },
     .logFn = idf.log.espLogFn,
 };
+
+fn basic_counters(stats_out: *std.Io.Writer) !void {
+
+    // You can run two counters at the same time. No more, no less.
+    perfmon.counter.start(
+        .{ .XTPERF_CNT_CYCLES = .all }, // Total CPU cycles
+        .{ .XTPERF_CNT_INSN = .all }, // "Successfully Retired Instructions"
+        .all,
+    );
+
+    idf.rtos.Task.delayMs(100);
+
+    const delay_cycles, const delay_insn = perfmon.counter.stop();
+
+    // `start()` also resets the counters.
+    perfmon.counter.start(
+        .{ .XTPERF_CNT_CYCLES = .all }, // Total CPU cycles
+        .{ .XTPERF_CNT_I_STALL = .{ .BUSY = true } }, // Cycles spent busy-waiting for the IROM-cache
+        .all,
+    );
+    try stats_out.print("Task.delayMs(100): {}, instructions = {}\n", .{ delay_cycles, delay_insn });
+
+    const print_cycles, const print_ICacheStall = perfmon.counter.stop();
+
+    try stats_out.print("printing previous line: cycles = {}, IROM cache stall = {}\n", .{ print_cycles, print_ICacheStall });
+
+    try stats_out.print("\n", .{});
+}
 
 fn basic_benchmark(stats_out: *std.Io.Writer) !void {
     var numbers: [4]i32 = .{ 1, 2, 3, 4 };

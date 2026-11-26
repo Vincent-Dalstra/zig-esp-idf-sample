@@ -633,14 +633,14 @@ const Statistic_Full = struct {
         unused2: u3 = 0,
         mask: u16,
 
-        const TraceLevel = packed struct(u5) {
+        pub const TraceLevel = packed struct(u5) {
             kernelCnt: enum(u1) {
                 equalOrLess = 0, // counts only when CINTLEVEL <= val
                 greaterThan = 1, // counts only when CINTLEVEL > val
             },
             level: u4,
 
-            const all: TraceLevel = .{
+            pub const all: TraceLevel = .{
                 .kernelCnt = .equalOrLess,
                 .level = std.math.maxInt(u4),
             };
@@ -698,12 +698,12 @@ const Statistic_Full = struct {
         XTPERF_CNT_CYCLES: packed struct(u16) {
             cycles: bool = false,
             unused: u15 = 0,
-            const all: @This() = @fromBackingInt(@intCast(0x0001));
+            pub const all: @This() = @fromBackingInt(@intCast(0x0001));
         },
         XTPERF_CNT_OVERFLOW: packed struct(u16) {
-            cycles: bool = false,
+            overflow: bool = false,
             unused: u15 = 0,
-            const all: @This() = @fromBackingInt(@intCast(0x0001));
+            pub const all: @This() = @fromBackingInt(@intCast(0x0001));
         },
         XTPERF_CNT_INSN: packed struct(u16) {
             JX: bool = false,
@@ -720,7 +720,7 @@ const Statistic_Full = struct {
             LOOP_END: bool = false,
             NON_BRANCH: bool = false,
             unused: u3 = 0,
-            const all: @This() = @fromBackingInt(@intCast(0x8DFF));
+            pub const all: @This() = @fromBackingInt(@intCast(0x8DFF));
             pub fn except(this: @This(), unset: @This()) @This() {
                 return @fromBackingInt(@intCast(@backingInt(this) & ~@backingInt(unset)));
             }
@@ -736,7 +736,7 @@ const Statistic_Full = struct {
             UNCACHED_LOAD: bool = false,
             BANK_CONFLICT: bool = false,
             unused: u7 = 0,
-            const all: @This() = @fromBackingInt(@intCast(0x01FE));
+            pub const all: @This() = @fromBackingInt(@intCast(0x01FE));
             pub fn except(this: @This(), unset: @This()) @This() {
                 return @fromBackingInt(@intCast(@backingInt(this) & ~@backingInt(unset)));
             }
@@ -752,7 +752,7 @@ const Statistic_Full = struct {
             ITERATIVE_MUL: bool = false,
             ITERATIVE_DIV: bool = false,
             unused: u7 = 0,
-            const all: @This() = @fromBackingInt(@intCast(0x01FF));
+            pub const all: @This() = @fromBackingInt(@intCast(0x01FF));
             pub fn except(this: @This(), unset: @This()) @This() {
                 return @fromBackingInt(@intCast(@backingInt(this) & ~@backingInt(unset)));
             }
@@ -768,7 +768,7 @@ const Statistic_Full = struct {
             OTHER: bool = false,
             MEM_ERR: bool = false,
             unused: u7 = 0,
-            const all: @This() = @fromBackingInt(@intCast(0x01FF));
+            pub const all: @This() = @fromBackingInt(@intCast(0x01FF));
             pub fn except(this: @This(), unset: @This()) @This() {
                 return @fromBackingInt(@intCast(@backingInt(this) & ~@backingInt(unset)));
             }
@@ -784,7 +784,7 @@ const Statistic_Full = struct {
             CTI: bool = false,
             WAIT1: bool = false,
             unused: u7 = 0,
-            const all: @This() = @fromBackingInt(@intCast(0x01FD));
+            pub const all: @This() = @fromBackingInt(@intCast(0x01FD));
             pub fn except(this: @This(), unset: @This()) @This() {
                 return @fromBackingInt(@intCast(@backingInt(this) & ~@backingInt(unset)));
             }
@@ -795,7 +795,7 @@ const Statistic_Full = struct {
             REFILLS: bool = false,
             MISSES: bool = false,
             unused: u12 = 0,
-            const all: @This() = @fromBackingInt(@intCast(0x000F));
+            pub const all: @This() = @fromBackingInt(@intCast(0x000F));
             pub fn except(this: @This(), unset: @This()) @This() {
                 return @fromBackingInt(@intCast(@backingInt(this) & ~@backingInt(unset)));
             }
@@ -806,7 +806,7 @@ const Statistic_Full = struct {
             IRAM: bool = false,
             BYPASS: bool = false,
             unused: u12 = 0,
-            const all: @This() = @fromBackingInt(@intCast(0x000F));
+            pub const all: @This() = @fromBackingInt(@intCast(0x000F));
             pub fn except(this: @This(), unset: @This()) @This() {
                 return @fromBackingInt(@intCast(@backingInt(this) & ~@backingInt(unset)));
             }
@@ -817,7 +817,7 @@ const Statistic_Full = struct {
             REFILLS: bool = false,
             MISSES: bool = false,
             unused: u12 = 0,
-            const all: @This() = @fromBackingInt(@intCast(0x000F));
+            pub const all: @This() = @fromBackingInt(@intCast(0x000F));
             pub fn except(this: @This(), unset: @This()) @This() {
                 return @fromBackingInt(@intCast(@backingInt(this) & ~@backingInt(unset)));
             }
@@ -828,7 +828,7 @@ const Statistic_Full = struct {
             LOCAL_MEM: bool = false,
             BYPASS: bool = false,
             unused: u12 = 0,
-            const all: @This() = @fromBackingInt(@intCast(0x000F));
+            pub const all: @This() = @fromBackingInt(@intCast(0x000F));
             pub fn except(this: @This(), unset: @This()) @This() {
                 return @fromBackingInt(@intCast(@backingInt(this) & ~@backingInt(unset)));
             }
@@ -839,7 +839,7 @@ const Statistic_Full = struct {
             LOCAL_MEM: bool = false,
             PIF: bool = false,
             unused: u12 = 0,
-            const all: @This() = @fromBackingInt(@intCast(0x000F));
+            pub const all: @This() = @fromBackingInt(@intCast(0x000F));
             pub fn except(this: @This(), unset: @This()) @This() {
                 return @fromBackingInt(@intCast(@backingInt(this) & ~@backingInt(unset)));
             }
@@ -850,7 +850,7 @@ const Statistic_Full = struct {
             HITS_EXCLUSIVE: bool = false,
             HITS_MODIFIED: bool = false,
             unused: u12 = 0,
-            const all: @This() = @fromBackingInt(@intCast(0x000F));
+            pub const all: @This() = @fromBackingInt(@intCast(0x000F));
             const hits: @This() = @fromBackingInt(@intCast(0x000E));
             pub fn except(this: @This(), unset: @This()) @This() {
                 return @fromBackingInt(@intCast(@backingInt(this) & ~@backingInt(unset)));
@@ -862,7 +862,7 @@ const Statistic_Full = struct {
             LOCAL_MEM: bool = false,
             BYPASS: bool = false,
             unused: u12 = 0,
-            const all: @This() = @fromBackingInt(@intCast(0x000F));
+            pub const all: @This() = @fromBackingInt(@intCast(0x000F));
             pub fn except(this: @This(), unset: @This()) @This() {
                 return @fromBackingInt(@intCast(@backingInt(this) & ~@backingInt(unset)));
             }
@@ -873,7 +873,7 @@ const Statistic_Full = struct {
             LOCAL_MEM: bool = false,
             PIF: bool = false,
             unused: u12 = 0,
-            const all: @This() = @fromBackingInt(@intCast(0x000F));
+            pub const all: @This() = @fromBackingInt(@intCast(0x000F));
             pub fn except(this: @This(), unset: @This()) @This() {
                 return @fromBackingInt(@intCast(@backingInt(this) & ~@backingInt(unset)));
             }
@@ -884,7 +884,7 @@ const Statistic_Full = struct {
             HITS_EXCLUSIVE: bool = false,
             HITS_MODIFIED: bool = false,
             unused: u12 = 0,
-            const all: @This() = @fromBackingInt(@intCast(0x000F));
+            pub const all: @This() = @fromBackingInt(@intCast(0x000F));
             const hits: @This() = @fromBackingInt(@intCast(0x000E));
             pub fn except(this: @This(), unset: @This()) @This() {
                 return @fromBackingInt(@intCast(@backingInt(this) & ~@backingInt(unset)));
@@ -896,7 +896,7 @@ const Statistic_Full = struct {
             LOCAL_MEM: bool = false,
             BYPASS: bool = false,
             unused: u12 = 0,
-            const all: @This() = @fromBackingInt(@intCast(0x000F));
+            pub const all: @This() = @fromBackingInt(@intCast(0x000F));
             pub fn except(this: @This(), unset: @This()) @This() {
                 return @fromBackingInt(@intCast(@backingInt(this) & ~@backingInt(unset)));
             }
@@ -907,7 +907,7 @@ const Statistic_Full = struct {
             LOCAL_MEM: bool = false,
             PIF: bool = false,
             unused: u12 = 0,
-            const all: @This() = @fromBackingInt(@intCast(0x000F));
+            pub const all: @This() = @fromBackingInt(@intCast(0x000F));
             pub fn except(this: @This(), unset: @This()) @This() {
                 return @fromBackingInt(@intCast(@backingInt(this) & ~@backingInt(unset)));
             }
@@ -918,7 +918,7 @@ const Statistic_Full = struct {
             HITS_EXCLUSIVE: bool = false,
             HITS_MODIFIED: bool = false,
             unused: u12 = 0,
-            const all: @This() = @fromBackingInt(@intCast(0x000F));
+            pub const all: @This() = @fromBackingInt(@intCast(0x000F));
             const hits: @This() = @fromBackingInt(@intCast(0x000E));
             pub fn except(this: @This(), unset: @This()) @This() {
                 return @fromBackingInt(@intCast(@backingInt(this) & ~@backingInt(unset)));
@@ -932,7 +932,7 @@ const Statistic_Full = struct {
             Store0_Load2: bool = false,
             Store2_Load0: bool = false,
             unused: u10 = 0,
-            const all: @This() = @fromBackingInt(@intCast(0x003F));
+            pub const all: @This() = @fromBackingInt(@intCast(0x003F));
             pub fn except(this: @This(), unset: @This()) @This() {
                 return @fromBackingInt(@intCast(@backingInt(this) & ~@backingInt(unset)));
             }
@@ -941,7 +941,7 @@ const Statistic_Full = struct {
             CASTOUT: bool = false,
             PREFETCH: bool = false,
             unused: u14 = 0,
-            const all: @This() = @fromBackingInt(@intCast(0x0003));
+            pub const all: @This() = @fromBackingInt(@intCast(0x0003));
             pub fn except(this: @This(), unset: @This()) @This() {
                 return @fromBackingInt(@intCast(@backingInt(this) & ~@backingInt(unset)));
             }
@@ -950,7 +950,7 @@ const Statistic_Full = struct {
             I_DMA: bool = false,
             D_DMA: bool = false,
             unused: u14 = 0,
-            const all: @This() = @fromBackingInt(@intCast(0x0003));
+            pub const all: @This() = @fromBackingInt(@intCast(0x0003));
             pub fn except(this: @This(), unset: @This()) @This() {
                 return @fromBackingInt(@intCast(@backingInt(this) & ~@backingInt(unset)));
             }
@@ -963,7 +963,7 @@ const Statistic_Full = struct {
             unused0: u1 = 0,
             D_L1_FILL: bool = false,
             unused: u10 = 0,
-            const all: @This() = @fromBackingInt(@intCast(0x002F));
+            pub const all: @This() = @fromBackingInt(@intCast(0x002F));
             pub fn except(this: @This(), unset: @This()) @This() {
                 return @fromBackingInt(@intCast(@backingInt(this) & ~@backingInt(unset)));
             }
@@ -975,7 +975,7 @@ const Statistic_Full = struct {
         XTPERF_CNT_IDMA: packed struct(u16) {
             ACTIVE_CYCLES: bool = false,
             unused: u15 = 0,
-            const all: @This() = @fromBackingInt(@intCast(0x0001));
+            pub const all: @This() = @fromBackingInt(@intCast(0x0001));
             pub fn except(this: @This(), unset: @This()) @This() {
                 return @fromBackingInt(@intCast(@backingInt(this) & ~@backingInt(unset)));
             }
@@ -997,7 +997,7 @@ const Statistic_Full = struct {
             _120: bool = false,
             _128: bool = false,
             unused: u1 = 0,
-            const all: @This() = @fromBackingInt(@intCast(0x7FFF));
+            pub const all: @This() = @fromBackingInt(@intCast(0x7FFF));
             pub fn except(this: @This(), unset: @This()) @This() {
                 return @fromBackingInt(@intCast(@backingInt(this) & ~@backingInt(unset)));
             }
