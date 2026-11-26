@@ -175,6 +175,14 @@ const ARRAY_LENGTH: i32 = 1000;
 const EXPECTED: i32 = (ARRAY_LENGTH - 1) * (ARRAY_LENGTH / 2);
 
 fn run_optimised_functions(stats_out: *std.Io.Writer) linksection(IRAM_ATTR) !void {
+    // Optimisation assumes 'fast' build mode
+    // In safety-checked build modes, zig inserts code that can change the alignment of following instructions
+    if (builtin.mode != .fast) {
+        std.log.warn("For more stats, build and run in 'fast' mode", .{});
+        std.log.warn("    idf.py build -DZIG_BUILD_TYPE=fast flash monitor", .{});
+        return;
+    }
+
     var numbers: [ARRAY_LENGTH]i32 align(16) = undefined;
     for (&numbers, 0..) |*n, i| {
         n.* = @intCast(i);
