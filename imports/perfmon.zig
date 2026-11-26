@@ -59,7 +59,7 @@ pub const perfmon_check_table = struct {
 
 const PERFMON_TRACELEVEL: c_int = -1;
 
-const BenchmarkError = error{
+pub const BenchmarkError = error{
     Failed,
     InconsistentResults, // see `run_not_pure()`
     InconsistentStatResults, // see `run_not_pure()`
