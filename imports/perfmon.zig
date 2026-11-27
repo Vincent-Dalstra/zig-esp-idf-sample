@@ -108,7 +108,7 @@ pub fn benchmark(comptime stat_table: []const Statistic) type {
                 try w.writeAll(prefix);
 
                 for (results.r) |result| {
-                    try w.print(",{}", .{result});
+                    try w.print("\t{}", .{result});
                 }
                 try w.print("\n", .{});
             }
@@ -141,9 +141,9 @@ pub fn benchmark(comptime stat_table: []const Statistic) type {
 
                 for (results.r) |result| {
                     if (result.min == result.max) {
-                        try w.print(",{}", .{result.min});
+                        try w.print("\t{}", .{result.min});
                     } else {
-                        try w.print(",{}-{}-{}", .{ result.min, (result.total / results.repeat), result.max });
+                        try w.print("\t{},{},{}", .{ result.min, (result.total / results.repeat), result.max });
                     }
                 }
                 try w.print("\n", .{});
@@ -154,13 +154,13 @@ pub fn benchmark(comptime stat_table: []const Statistic) type {
             try w.print("select", .{});
             for (stat_table) |stat| {
                 const stat_select: u5 = stat.infer().raw();
-                try w.print(",{}", .{stat_select});
+                try w.print("\t{}", .{stat_select});
             }
             try w.print("\n", .{});
             try w.print("mask", .{});
             for (stat_table) |stat| {
                 const stat_mask: u16 = stat.raw();
-                try w.print(",0x{x:04}", .{stat_mask});
+                try w.print("\t0x{x:04}", .{stat_mask});
             }
             try w.print("\n", .{});
         }
